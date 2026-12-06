@@ -1,0 +1,21 @@
+name: VegaCheat
+main: com.vegacheat.boxpvp.VegaCheat
+version: ${project.version}
+api-version: '1.20'
+description: Anticheat para servidores BoxPvP
+author: VegaCheat
+commands:
+  vegacheat:
+    description: Comando principal de VegaCheat BoxPvP
+    aliases: [vc, vega]
+    usage: /vegacheat help
+permissions:
+  vegacheat.admin:
+    description: Acceso a todos los comandos
+    default: op
+  vegacheat.alerts:
+    description: Recibir alertas de cheats
+    default: op
+  vegacheat.bypass:
+    description: Ignorado por todos los checks
+    default: false

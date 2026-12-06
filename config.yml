@@ -1,0 +1,66 @@
+# ============================================
+#   VegaCheat BoxPvP - Configuración
+# ============================================
+
+messages:
+  prefix: "&8[&bVegaCheat&8] &7"
+  alert: "&8[&bVegaCheat&8] &f%player% &7falló &c%check% &8(&7%info%&8) &7VL: &c%vl%"
+  no-permission: "&cNo tienes permiso."
+  alerts-on: "&aAlertas activadas."
+  alerts-off: "&cAlertas desactivadas."
+  reloaded: "&aConfiguración recargada."
+
+# Cada cuántos segundos baja el VL y cuánto baja
+decay:
+  interval-seconds: 30
+  amount: 1.0
+
+# Milisegundos mínimos entre alertas del mismo check por jugador
+alert-cooldown-ms: 500
+
+# Si el servidor es muy lagueado/alto ping, sube los límites un poco.
+checks:
+  reach:
+    enabled: true
+    max-distance: 3.1        # alcance legal ~3.0 + margen
+    ping-compensation: true  # suma tolerancia según ping
+    cancel-hit: true         # cancela el golpe si excede el reach
+    punish-vl: 12
+    punish-commands:
+      - "kick %player% &b[VegaCheat] &cReach detectado"
+
+  autoclicker:
+    enabled: true
+    max-cps: 18
+    consistency-samples: 25   # nº de clicks para medir consistencia
+    min-stddev: 7.0           # desviación (ms) menor a esto = autoclicker
+    punish-vl: 10
+    punish-commands:
+      - "kick %player% &b[VegaCheat] &cAutoclicker detectado"
+
+  killaura:
+    enabled: true
+    max-angle: 60.0           # grados máx. entre tu mirada y el objetivo
+    multi-target-ms: 40       # dos objetivos distintos en menos de esto = aura
+    cancel-hit: true
+    punish-vl: 10
+    punish-commands:
+      - "kick %player% &b[VegaCheat] &cKillAura detectado"
+
+  fly:
+    enabled: true
+    max-ascent: 1.4           # altura máxima que se puede subir en el aire (salto normal ~1.25)
+    stall-limit: 6            # movimientos seguidos "flotando"
+    exempt-after-velocity-ms: 1500
+    exempt-after-teleport-ms: 1500
+    punish-vl: 10
+    punish-commands:
+      - "kick %player% &b[VegaCheat] &cFly detectado"
+
+  speed:
+    enabled: true
+    max-speed: 0.70           # bloques por tick (sprint+salto ~0.64)
+    buffer: 6
+    punish-vl: 12
+    punish-commands:
+      - "kick %player% &b[VegaCheat] &cSpeed detectado"
